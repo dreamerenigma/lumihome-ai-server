@@ -10,3 +10,6 @@ firebase-adminsdk-*.json
 npm-debug.log*
 *.log
 .DS_Store
+
+# Private deployment secrets
+secrets/

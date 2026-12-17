@@ -1,0 +1,45 @@
+services:
+  lumihome-ai-server:
+    container_name: lumihome-ai-server
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: lumihome-ai-server:latest
+
+    restart: unless-stopped
+    init: true
+
+    env_file:
+      - .env
+
+    environment:
+      NODE_ENV: production
+      PORT: 3006
+      FIREBASE_SERVICE_ACCOUNT_PATH: /run/secrets/firebase-service-account.json
+
+    ports:
+      - "127.0.0.1:3006:3006"
+
+    volumes:
+      - type: bind
+        source: ./secrets/firebase-service-account.json
+        target: /run/secrets/firebase-service-account.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+    mem_limit: 256m
+    cpus: 0.50
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3006/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

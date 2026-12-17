@@ -1,0 +1,23 @@
+{
+  "name": "lumihome-ai-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI backend for LumiHome plant recognition and intelligent plant care",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "firebase-admin": "^14.7.0",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
